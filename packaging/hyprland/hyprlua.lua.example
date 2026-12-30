@@ -1,0 +1,12 @@
+-- Wallbeat — Hyprland Lua (hyprlua) configuration
+
+-- In config/autostart.lua (inside hl.on("hyprland.start", function() ... end)):
+-- Avoid leading "[" in exec_cmd, which Hyprland parses as [window rules] syntax.
+hl.exec_cmd("sleep 2 && " .. os.getenv("HOME") .. "/.local/bin/wallbeatd >/tmp/wallbeatd.log 2>&1")
+
+-- In config/binds.lua:
+local wallbeatIpc = os.getenv("HOME") .. "/.local/bin/wallbeat-ipc "
+hl.bind("SUPER + M",           hl.dsp.exec_cmd(wallbeatIpc .. "super-m"))
+hl.bind("SUPER + SHIFT + M",   hl.dsp.exec_cmd(wallbeatIpc .. "selector"))
+hl.bind("SUPER + ALT + Left",  hl.dsp.exec_cmd(wallbeatIpc .. "carousel-prev"), { repeating = true })
+hl.bind("SUPER + ALT + Right", hl.dsp.exec_cmd(wallbeatIpc .. "carousel-next"), { repeating = true })

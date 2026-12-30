@@ -1,0 +1,12 @@
+# Wallbeat — Hyprland configuration (standard hyprland.conf)
+# Uses explicit $HOME/.local/bin paths because Hyprland's UWSM/systemd PATH
+# does not always include ~/.local/bin.
+
+# Autostart daemon (2s delay lets your desktop shell initialize first)
+exec-once = sleep 2 && $HOME/.local/bin/wallbeatd >/tmp/wallbeatd.log 2>&1
+
+# Keybinds
+bind  = SUPER, M, exec, $HOME/.local/bin/wallbeat-ipc super-m
+bind  = SUPER SHIFT, M, exec, $HOME/.local/bin/wallbeat-ipc selector
+binde = SUPER ALT, Left, exec, $HOME/.local/bin/wallbeat-ipc carousel-prev
+binde = SUPER ALT, Right, exec, $HOME/.local/bin/wallbeat-ipc carousel-next
