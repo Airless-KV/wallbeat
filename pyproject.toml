@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wallbeat"
+version = "0.1.0"
+description = "Wayland rotating wallpaper carousel with 1:1 paired local & online music playback for Hyprland."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Airless-KV" }]
+keywords = ["hyprland", "wayland", "wallpaper", "music", "gtk4", "layer-shell", "oxocarbon", "ricing"]
+
+[project.urls]
+Homepage = "https://github.com/Airless-KV/wallbeat"
+Repository = "https://github.com/Airless-KV/wallbeat"
+Issues = "https://github.com/Airless-KV/wallbeat/issues"
+
+[project.scripts]
+wallbeat = "wallbeat.cli:main"
+wallbeatd = "wallbeat.daemon:main"

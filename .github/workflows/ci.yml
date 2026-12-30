@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile Python modules
+        run: python3 -m compileall -q wallbeat tests
+
+      - name: Run unit test suite
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -v
+
+      - name: Build native IPC helper
+        run: gcc -O2 -Wall -Wextra -Werror native/wallbeat_ipc.c -o /tmp/wallbeat-ipc
